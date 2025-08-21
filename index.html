@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transport</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="top-bar">
+      <span class="time">--:--</span>
+      <span class="status">LTE 📶</span>
+    </div>
+    <h1>Transport</h1>
+  </header>
+
+  <div class="card">
+    <div class="card-title">
+      <span>atto</span>
+      <span class="logo">ATTO</span>
+    </div>
+    <div class="balance">0 <small>UZS</small></div>
+    <div class="card-number">Karta mavjud emas</div>
+
+    <a href="add.html" class="button">
+      <span class="button__text">Add Card</span>
+      <span class="button__icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+             fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </span>
+    </a>
+  </div>
+
+  <div class="services">
+    <div class="row">
+      <button class="btn white">Faollashtirish<br><strong>FacePay</strong></button>
+      <button class="btn white">Faollashtirish<br><strong>PalmPay</strong></button>
+      <button class="btn white">Faollashtirish<br><strong>QR-Pay</strong></button>
+    </div>
+    <div class="row">
+      <button class="btn" id="btn">Karta hisobini to‘ldirish</button>
+      <button class="btn green">Tarif sotib olish</button>
+    </div>
+    <div class="row">
+      <button class="btn gray"><a href="qr.html">QR to‘lov<br><small>avtobus, metro</small></a></button>
+      <button class="btn blue">NFC to‘lov<br><small>faqat metro</small></button>
+    </div>
+  </div>
+
+  <footer>
+    <nav>
+      <a href="#" class="active">Asosiy</a>
+      <a href="#">Sayr tarixi</a>
+      <a href="#">Transport</a>
+      <a href="#">Menyu</a>
+    </nav>
+  </footer>
+</div>
+<script src="main.js"></script>
+</body>
+</html>

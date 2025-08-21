@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karta qo‘shish</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h2>Karta qo‘shish</h2>
+  <input type="text" id="cardNumber" placeholder="Karta raqamini kiriting">
+  <button onclick="saveCard()">Saqlash</button>
+
+<script>
+  function saveCard() {
+    const number = document.getElementById('cardNumber').value.trim();
+    const cardRegex = /^\d{16}$/;
+
+    if (cardRegex.test(number)) {
+      localStorage.setItem('userCard', number);
+      window.location.href = 'index.html';
+    } else {
+      alert("Karta raqami 16 ta raqamdan iborat bo‘lishi kerak!");
+    }
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR to‘lov</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1c1c88;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    #reader { width: 300px; }
+    .result { margin-top: 20px; background: green; padding: 15px; border-radius: 10px; }
+    .btn { margin-top: 20px; padding: 10px 20px; border: none; background: #4e4eff; color: white; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h2>QR to‘lov</h2>
+  <p>Kamerani QR-kodga qaratinq</p>
+  <div id="reader"></div>
+  <div id="result"></div>
+  <button class="btn" onclick="stopScanner()">Bekor qilish</button>
+
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script>
+    const scanner = new Html5Qrcode("reader");
+
+    function startScanner() {
+      scanner.start({ facingMode: "environment" }, { fps: 10, qrbox: 250 },
+        qrCodeMessage => {
+          let time = new Date().toLocaleTimeString();
+          document.getElementById("result").innerHTML =
+            `<div class="result">To'lov qabul qilindi: 1700 so'm<br>Vaqt: ${time}</div>`;
+          scanner.stop();
+        }
+      ).catch(err => alert("Kamerani ochib bo‘lmadi: " + err));
+    }
+
+    function stopScanner() {
+      scanner.stop().then(() => window.location.href = "index.html");
+    }
+
+    startScanner();
+  </script>
+</body>
+</html>
